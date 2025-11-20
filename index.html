@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 7: First Aid Practice Exam</title>
+    <!-- Tailwind CSS for Layout -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Docx and FileSaver for Word Export -->
+    <script src="https://unpkg.com/docx@7.1.0/build/index.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/1.3.8/FileSaver.js"></script>
+    
+    <style>
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            background-color: #FFF7ED; /* Light Orange Cream */
+        }
+        .section-header {
+            background: linear-gradient(90deg, #F97316, #FB923C);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .question-card {
+            background: white;
+            border-left: 6px solid #3B82F6;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            transition: transform 0.1s;
+        }
+        .question-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+        }
+        .hint-box {
+            background-color: #ECFDF5;
+            border: 1px solid #10B981;
+            color: #065F46;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 5px;
+            display: none;
+            font-size: 0.9em;
+            font-style: italic;
+        }
+        .btn {
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .btn:active {
+            transform: scale(0.95);
+        }
+        /* Math styling */
+        .math-problem {
+            background-color: #F1F5F9;
+            padding: 10px;
+            border-radius: 5px;
+            font-family: 'Courier New', Courier, monospace;
+            margin-bottom: 10px;
+            border: 1px dashed #94A3B8;
+        }
+    </style>
+</head>
+<body class="p-6 md:p-12">
+
+    <div class="max-w-5xl mx-auto">
+        
+        <!-- Header -->
+        <header class="text-center mb-10">
+            <h1 class="text-4xl font-bold text-orange-700 mb-2">Health ED: Unit 7 First Aid Practice Exam</h1>
+            <p class="text-xl text-gray-600">Grade 7 Thai Bilingual Program</p>
+            <div class="mt-4 p-4 bg-white rounded-lg border border-orange-200 inline-block">
+                <label class="font-bold mr-2">Student Name:</label>
+                <input type="text" id="studentName" placeholder="Enter your name" class="border-b-2 border-orange-300 outline-none px-2 py-1 w-64 font-serif">
+            </div>
+        </header>
+
+        <!-- Instructions -->
+        <div class="bg-blue-50 border-l-4 border-blue-600 p-4 mb-8 rounded">
+            <h3 class="font-bold text-lg text-blue-800">Instructions:</h3>
+            <ul class="list-disc ml-5 text-blue-900">
+                <li><strong>Set 1:</strong> 25 Multiple Choice Questions (Select one).</li>
+                <li><strong>Set 2:</strong> 15 Open-Ended Questions (Type a short answer).</li>
+                <li><strong>Math/Logic:</strong> Pay attention to calculation and scenario questions.</li>
+                <li><strong>Submit:</strong> Click "Submit & Grade" at the bottom to see your score and download your answer sheet.</li>
+            </ul>
+        </div>
+
+        <!-- FORM START -->
+        <form id="examForm" onsubmit="return false;">
+
+            <!-- SET 1: MCQs -->
+            <div class="section-header">
+                <h2 class="text-2xl font-bold">Set 1: Multiple Choice Questions (25 Marks)</h2>
+                <p class="text-sm opacity-90">50% Knowledge / 50% Logical Analysis</p>
+            </div>
+
+            <div id="mcq-container">
+                <!-- MCQs will be injected here by JS -->
+            </div>
+
+            <!-- SET 2: Open Ended -->
+            <div class="section-header mt-12" style="background: linear-gradient(90deg, #0EA5E9, #38BDF8);">
+                <h2 class="text-2xl font-bold">Set 2: Open-Ended & Problem Solving (15 Marks)</h2>
+                <p class="text-sm opacity-90">Short answers. Logic & Calculation required.</p>
+            </div>
+
+            <div id="open-container">
+                <!-- Open Ended Questions injected here -->
+            </div>
+
+            <!-- Controls -->
+            <div class="mt-12 flex flex-col items-center gap-4">
+                <button onclick="gradeExam()" class="btn bg-green-600 hover:bg-green-700 text-white font-bold py-4 px-12 rounded-full text-xl shadow-lg flex items-center gap-2">
+                    <span>✅ Submit Exam & Download Report</span>
+                </button>
+            </div>
+
+        </form>
+
+        <!-- Grading Report (Hidden by default) -->
+        <div id="gradingReport" class="hidden mt-12 bg-white p-8 rounded-xl shadow-2xl border-2 border-gray-200">
+            <h2 class="text-3xl font-bold text-center text-gray-800 border-b-2 pb-4 mb-6">Exam Grading Report</h2>
+            
+            <div class="flex justify-center gap-8 mb-8 text-center">
+                <div class="p-4 bg-gray-100 rounded-lg">
+                    <p class="text-gray-500 text-sm">Total Score</p>
+                    <p id="scoreDisplay" class="text-4xl font-bold text-blue-600">0 / 40</p>
+                </div>
+                <div class="p-4 bg-gray-100 rounded-lg">
+                    <p class="text-gray-500 text-sm">Percentage</p>
+                    <p id="percentDisplay" class="text-4xl font-bold text-orange-500">0%</p>
+                </div>
+            </div>
+
+            <div id="answerKeyDisplay" class="space-y-4">
+                <!-- Detailed keys injected here -->
+            </div>
+        </div>
+
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // --- DATA SOURCE ---
+        const mcqData = [
+            // THEORY / KNOWLEDGE
+            { q: "What is the universal emergency number in Thailand for medical emergencies?", options: ["911", "191", "1669", "1150"], a: "1669", hint: "It ends with the lucky number 9." },
+            { q: "Under Thai Criminal Code Section 374, failure to assist someone in mortal danger is punishable by:", options: ["Death Penalty", "1 Month Jail or 1,000 THB Fine", "1 Year Jail", "No punishment"], a: "1 Month Jail or 1,000 THB Fine", hint: "It is a minor criminal offense, not a major felony." },
+            { q: "Which law protects a 'Good Samaritan' who breaks a rib during CPR from being sued?", options: ["Section 374", "The Civil Consensus (No Intent)", "Traffic Act", "UCEP Law"], a: "The Civil Consensus (No Intent)", hint: "It relates to acting in 'good faith' without intent to harm." },
+            { q: "Which hospital is the primary center for Snake Antivenom in Bangkok?", options: ["Bumrungrad Hospital", "Siriraj Hospital", "Queen Saovabha Memorial Institute", "Bangkok Hospital"], a: "Queen Saovabha Memorial Institute", hint: "It is run by the Thai Red Cross." },
+            { q: "For a Box Jellyfish sting, what is the immediate liquid treatment?", options: ["Fresh Water", "Urine", "Vinegar", "Hot Water"], a: "Vinegar", hint: "This liquid is acidic and commonly used in cooking." },
+            { q: "For a Bluebottle (Man o' War) sting, what is the correct treatment?", options: ["Vinegar", "Hot Water", "Ice Pack", "Pressure Bandage"], a: "Hot Water", hint: "Heat destroys the protein in this specific venom." },
+            { q: "What does the 'D' in DRSABCD stand for?", options: ["Doctor", "Danger", "Defibrillator", "Drugs"], a: "Danger", hint: "Check this before you even touch the patient." },
+            { q: "Which snake venom causes paralysis and droopy eyelids (Neurotoxic)?", options: ["Green Pit Viper", "Cobra", "Python", "Rat Snake"], a: "Cobra", hint: "This snake hoods up when threatened." },
+            { q: "Which snake venom causes tissue rot and bleeding (Hematotoxic)?", options: ["Cobra", "Krait", "Green Pit Viper", "King Cobra"], a: "Green Pit Viper", hint: "It is green and commonly found in Bangkok trees." },
+            { q: "What is the polite Thai phrase to ask a crowd to step back?", options: ["Mai Pen Rai", "Kor Tang Noi Krub/Ka", "Sawasdee Krub", "Jai Yen Yen"], a: "Kor Tang Noi Krub/Ka", hint: "It translates to 'May I have some way/path?'" },
+            
+            // ANALYTICAL / MATH / SCENARIO
+            { q: "CPR MATH: If you perform CPR at the correct rate of 100-120 beats per minute, how many compressions (minimum) should you achieve in 3 minutes of continuous CPR?", options: ["200", "300", "450", "600"], a: "300", hint: "Multiply the minimum rate (100) by the minutes (3)." },
+            { q: "UCEP MATH: A patient enters the ER under UCEP 'Code Red' at 10:00 AM on Monday. When does their free emergency coverage expire?", options: ["10:00 AM Tuesday", "10:00 AM Wednesday", "10:00 AM Thursday", "Never"], a: "10:00 AM Thursday", hint: "UCEP covers exactly 72 hours (3 days)." },
+            { q: "SCENARIO: You see a motorcycle accident. The rider is on the ground. What is the strictly correct order of actions?", options: ["Call 1669 -> Move them to sidewalk -> Check Breathing", "Check Danger -> Check Response -> Call 1669", "Check Breathing -> Start CPR -> Call 1669", "Give Water -> Call 1669 -> Check Danger"], a: "Check Danger -> Check Response -> Call 1669", hint: "Follow DRSABCD strictly. Don't touch until you check the scene." },
+            { q: "LOGIC: A patient has dry, hot skin, is confused, and has stopped sweating. Is this Heat Exhaustion or Heat Stroke?", options: ["Heat Exhaustion", "Heat Stroke", "Just dehydration", "Normal for Thailand"], a: "Heat Stroke", hint: "Altered mental state (confusion) + no sweat = Medical Emergency." },
+            { q: "CPR RATIO: You are performing CPR on an adult. You have done 90 compressions. How many rescue breaths should you have given in total during those sets?", options: ["2", "4", "6", "8"], a: "6", hint: "The ratio is 30:2. 90 compressions is 3 sets." },
+            { q: "TRANSPORT LOGIC: A friend falls off a balcony and cannot move their legs (potential spinal injury). Traffic is heavy. Do you:", options: ["Put them in a Taxi immediately", "Wait for 1669 Ambulance", "Carry them to the hospital", "Put them on a motorbike taxi"], a: "Wait for 1669 Ambulance", hint: "Moving a spinal injury without a backboard can cause permanent paralysis." },
+            { q: "SNAKE LOGIC: You are bitten by a snake but didn't see it. The wound is bleeding heavily and swelling fast. Based on symptoms, it is likely:", options: ["Neurotoxic (Cobra)", "Hematotoxic (Viper)", "Non-venomous", "Constrictor"], a: "Hematotoxic (Viper)", hint: "Hemato = Blood. Look for bleeding symptoms." },
+            { q: "EMS LOGIC: You call 1669. A pickup truck arrives with lights, but it's not a hospital van. It says 'Por Tek Tung'. Should you trust them?", options: ["No, wait for a doctor", "Yes, they are trained BLS volunteers", "No, they charge money", "Yes, but only for dead bodies"], a: "Yes, they are trained BLS volunteers", hint: "Volunteer foundations handle the majority of trauma cases in Bangkok." },
+            { q: "COOLING MATH: A heat stroke victim has a temp of 41°C. You need to lower it fast. Which method is scientifically fastest?", options: ["Fan them", "Spray water", "Immersion in ice water / Ice packs to groin & armpits", "Give cold water to drink"], a: "Immersion in ice water / Ice packs to groin & armpits", hint: "Conduction (ice touching skin) is faster than evaporation." },
+            { q: "SCENARIO: You find a victim unconscious. You check for breathing and they gasp loudly once every 10 seconds. This is called 'Agonal Breathing'. What do you do?", options: ["Assume they are breathing fine", "Start CPR immediately", "Put them in recovery position", "Wait for them to wake up"], a: "Start CPR immediately", hint: "Gasping is NOT normal breathing. It is a sign of cardiac arrest." },
+            { q: "LOCATION LOGIC: You are in a park and don't know the address. 1669 asks for your location. What is the most accurate digital tool to use?", options: ["Describe the trees", "Send 'Location Pin' via LINE App", "Look for a street sign", "Facebook Status"], a: "Send 'Location Pin' via LINE App", hint: "This app is the most popular communication tool in Thailand." },
+            { q: "SNAKE FIRST AID: Your friend is bitten by a Cobra (Neurotoxic). You have a bandage. How do you apply it?", options: ["Loose, to let blood flow", "Tight tourniquet to stop all blood", "Pressure Immobilization (Firm, like a sprain) over whole limb", "Just cover the wound"], a: "Pressure Immobilization (Firm, like a sprain) over whole limb", hint: "The goal is to stop lymphatic flow, not blood flow." },
+            { q: "MARINE ID: You see a blue bubble floating on the water with a long blue tail. Is it safe to touch the bubble?", options: ["Yes, the bubble doesn't sting", "No, the stinging cells are everywhere", "Only if you wear gloves", "Yes, it's plastic"], a: "No, the stinging cells are everywhere", hint: "Even the float of a Man o' War can be dangerous, and tentacles can be meters long." },
+            { q: "CPR DEPTH: How deep should chest compressions be for an average adult?", options: ["1-2 cm", "5-6 cm", "10 cm", "Just touch the chest"], a: "5-6 cm", hint: "You need to squeeze the heart between the breastbone and spine. It requires force." },
+            { q: "FINAL DECISION: A victim is unconscious but breathing normally. There is no spine injury. What position do you put them in?", options: ["On their back", "Sitting up", "Recovery Position (Side)", "Face down"], a: "Recovery Position (Side)", hint: "This prevents them from choking on vomit or their tongue." }
+        ];
+
+        const openData = [
+            { id: 1, q: "If you perform CPR for 5 cycles of 30:2, how many total compressions have you performed?", answer: "150", hint: "Math: 30 x 5." },
+            { id: 2, q: "Name the specific acid found in the kitchen used to treat Box Jellyfish stings.", answer: "vinegar", hint: "It smells sour." },
+            { id: 3, q: "What is the 4-digit number for the Thai Tourist Police (Language support)?", answer: "1155", hint: "It is different from 1669. It ends in 55." },
+            { id: 4, q: "If a patient has 'UCEP' coverage, they must be stabilized within how many hours before being transferred?", answer: "72", hint: "3 days = ? hours." },
+            { id: 5, q: "A snake bite victim has a 'pressure bandage' on. Should you remove it to look at the wound? (Yes/No)", answer: "no", hint: "Removing it releases the venom into the heart." },
+            { id: 6, q: "You are at a 7-Eleven. A man collapses from Heat Stroke. What item do you buy to treat him immediately?", answer: "ice", hint: "Frozen water." },
+            { id: 7, q: "Complete the ratio: ___ compressions to 2 breaths.", answer: "30", hint: "The standard adult CPR number." },
+            { id: 8, q: "What instrument acts as a 'reset button' for the heart during cardiac arrest?", answer: "aed", hint: "Automated External Defibrillator." },
+            { id: 9, q: "If a Green Pit Viper bites you, should you apply a pressure bandage? (Yes/No)", answer: "no", hint: "Hematotoxins cause swelling; pressure causes tissue death." },
+            { id: 10, q: "In the acronym R.I.C.E. for sprains, what does 'I' stand for?", answer: "ice", hint: "Cold application." },
+            { id: 11, q: "True or False: You should suck the venom out of a snake bite.", answer: "false", hint: "This is a movie myth and introduces bacteria." },
+            { id: 12, q: "If you are alone and an adult is unconscious and not breathing, do you call 1669 first or start CPR first?", answer: "call", hint: "Call first to get the ambulance moving, then pump." },
+            { id: 13, q: "What color is the flag on a Thai beach that means 'Dangerous Marine Life' or 'Do Not Swim'?", answer: "red", hint: "Universal color for danger." },
+            { id: 14, q: "Calculate: If an ambulance travels 60km/h and the hospital is 10km away, how many minutes will it take?", answer: "10", hint: "60km in 60 mins = 1km per minute." },
+            { id: 15, q: "What is the medical term for 'fainting'?", answer: "syncope", hint: "Starts with S. (Or just write Fainting if you don't know)." } // Allowing simpler logic
+        ];
+
+        // --- RENDER FUNCTIONS ---
+        
+        function renderExam() {
+            const mcqContainer = document.getElementById('mcq-container');
+            const openContainer = document.getElementById('open-container');
+
+            // Render MCQs
+            mcqData.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = 'question-card border-l-orange-500';
+                card.innerHTML = `
+                    <div class="flex justify-between items-start">
+                        <h3 class="font-bold text-lg mb-2">Q${index + 1}. ${item.q}</h3>
+                        <span class="text-xs bg-orange-100 text-orange-800 px-2 py-1 rounded">1 Mark</span>
+                    </div>
+                    ${item.q.includes("MATH") || item.q.includes("Calculate") ? '<div class="math-problem text-sm text-gray-500">🧮 Calculation Required</div>' : ''}
+                    <div class="space-y-2 mt-2">
+                        ${item.options.map((opt, i) => `
+                            <label class="flex items-center gap-3 p-2 hover:bg-orange-50 rounded cursor-pointer border border-transparent hover:border-orange-200">
+                                <input type="radio" name="mcq_${index}" value="${opt}" class="w-5 h-5 text-orange-600">
+                                <span class="font-serif text-lg">${opt}</span>
+                            </label>
+                        `).join('')}
+                    </div>
+                    <button onclick="toggleHint('hint_mcq_${index}')" class="text-xs text-blue-500 mt-3 underline hover:text-blue-700">💡 Show/Hide Hint</button>
+                    <div id="hint_mcq_${index}" class="hint-box">Hint: ${item.hint}</div>
+                `;
+                mcqContainer.appendChild(card);
+            });
+
+            // Render Open Ended
+            openData.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = 'question-card border-l-blue-500';
+                card.innerHTML = `
+                    <div class="flex justify-between items-start">
+                        <h3 class="font-bold text-lg mb-2">Q${index + 26}. ${item.q}</h3>
+                        <span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded">1 Mark</span>
+                    </div>
+                    <input type="text" id="open_${index}" placeholder="Type answer here..." class="w-full mt-2 p-3 border border-gray-300 rounded font-serif focus:border-blue-500 outline-none">
+                    <button onclick="toggleHint('hint_open_${index}')" class="text-xs text-blue-500 mt-3 underline hover:text-blue-700">💡 Show/Hide Hint</button>
+                    <div id="hint_open_${index}" class="hint-box">Hint: ${item.hint}</div>
+                `;
+                openContainer.appendChild(card);
+            });
+        }
+
+        function toggleHint(id) {
+            const el = document.getElementById(id);
+            el.style.display = el.style.display === 'block' ? 'none' : 'block';
+        }
+
+        // --- GRADING & EXPORT ---
+
+        function gradeExam() {
+            const studentName = document.getElementById('studentName').value || "Student";
+            let score = 0;
+            let gradingDetails = [];
+            let studentAnswers = [];
+
+            // Grade MCQs
+            mcqData.forEach((item, index) => {
+                const selected = document.querySelector(`input[name="mcq_${index}"]:checked`);
+                const userAns = selected ? selected.value : "No Answer";
+                const isCorrect = userAns === item.a;
+                if (isCorrect) score++;
+                
+                studentAnswers.push({ type: "MCQ", q: item.q, user: userAns, correct: item.a, isCorrect: isCorrect });
+            });
+
+            // Grade Open Ended (Keyword Matching)
+            openData.forEach((item, index) => {
+                const input = document.getElementById(`open_${index}`).value.trim().toLowerCase();
+                const correctKey = item.answer.toLowerCase();
+                // Check if user input contains the key answer word
+                const isCorrect = input.includes(correctKey) && input.length > 0;
+                if (isCorrect) score++;
+
+                studentAnswers.push({ type: "Open", q: item.q, user: input || "No Answer", correct: item.answer, isCorrect: isCorrect });
+            });
+
+            // Show Report
+            const total = mcqData.length + openData.length;
+            const percent = Math.round((score / total) * 100);
+            
+            document.getElementById('scoreDisplay').innerText = `${score} / ${total}`;
+            document.getElementById('percentDisplay').innerText = `${percent}%`;
+            
+            const keyContainer = document.getElementById('answerKeyDisplay');
+            keyContainer.innerHTML = studentAnswers.map((ans, i) => `
+                <div class="p-3 rounded border ${ans.isCorrect ? 'bg-green-50 border-green-200' : 'bg-red-50 border-red-200'}">
+                    <p class="font-bold text-gray-700">Q${i+1}: ${ans.q}</p>
+                    <p class="text-sm">Your Answer: <span class="${ans.isCorrect ? 'text-green-700 font-bold' : 'text-red-600 font-bold'}">${ans.user}</span></p>
+                    ${!ans.isCorrect ? `<p class="text-sm text-blue-600">Correct Answer: <strong>${ans.correct}</strong></p>` : ''}
+                </div>
+            `).join('');
+
+            document.getElementById('gradingReport').classList.remove('hidden');
+            document.getElementById('gradingReport').scrollIntoView({ behavior: 'smooth' });
+
+            // Generate Word Doc
+            generateDoc(studentName, score, total, percent, studentAnswers);
+        }
+
+        // --- WORD DOC GENERATION ---
+        function generateDoc(name, score, total, percent, answers) {
+            const { Document, Packer, Paragraph, TextRun, HeadingLevel, Table, TableRow, TableCell, WidthType, BorderStyle } = docx;
+
+            // Create Rows for Table
+            const rows = [
+                new TableRow({
+                    children: [
+                        new TableCell({ children: [new Paragraph({ text: "Q#", padding: 5 })], width: { size: 10, type: WidthType.PERCENTAGE } }),
+                        new TableCell({ children: [new Paragraph({ text: "Question Summary", padding: 5 })], width: { size: 50, type: WidthType.PERCENTAGE } }),
+                        new TableCell({ children: [new Paragraph({ text: "Student Answer", padding: 5 })], width: { size: 20, type: WidthType.PERCENTAGE } }),
+                        new TableCell({ children: [new Paragraph({ text: "Mark", padding: 5 })], width: { size: 20, type: WidthType.PERCENTAGE } }),
+                    ],
+                })
+            ];
+
+            answers.forEach((ans, i) => {
+                rows.push(
+                    new TableRow({
+                        children: [
+                            new TableCell({ children: [new Paragraph((i + 1).toString())] }),
+                            new TableCell({ children: [new Paragraph(ans.q)] }),
+                            new TableCell({ children: [new Paragraph(ans.user)] }),
+                            new TableCell({ 
+                                children: [new Paragraph(ans.isCorrect ? "✓" : "X")],
+                                shading: { fill: ans.isCorrect ? "D1FAE5" : "FEE2E2" }
+                            }),
+                        ],
+                    })
+                );
+            });
+
+            const doc = new Document({
+                sections: [{
+                    properties: {},
+                    children: [
+                        new Paragraph({
+                            text: "Health ED: Unit 7 First Aid - Answer Sheet",
+                            heading: HeadingLevel.HEADING_1,
+                            alignment: "center"
+                        }),
+                        new Paragraph({ text: "" }), // Spacer
+                        new Paragraph({
+                            children: [
+                                new TextRun({ text: `Student Name: ${name}`, bold: true, size: 28 }),
+                                new TextRun({ text: `\nDate: ${new Date().toLocaleDateString()}`, size: 24 }),
+                            ]
+                        }),
+                        new Paragraph({ text: "" }),
+                        new Paragraph({
+                            children: [
+                                new TextRun({ text: `FINAL SCORE: ${score} / ${total} (${percent}%)`, bold: true, color: "FF0000", size: 32 })
+                            ],
+                            alignment: "center"
+                        }),
+                        new Paragraph({ text: "" }),
+                        new Table({
+                            rows: rows,
+                            width: { size: 100, type: WidthType.PERCENTAGE },
+                        })
+                    ],
+                }],
+            });
+
+            Packer.toBlob(doc).then(blob => {
+                saveAs(blob, `${name}_FirstAid_Exam_Answers.docx`);
+            });
+        }
+
+        // Initialize
+        window.onload = renderExam;
+
+    </script>
+</body>
+</html>
